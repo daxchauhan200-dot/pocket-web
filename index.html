@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POCKETWEB — Billing & Balance Software</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-globe"></i></div>
+        <div>
+          <div class="brand-name">POCKET<span>WEB</span></div>
+          <div class="brand-sub">Custom Web Solutions</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-line"></i> <span>ડેશબોર્ડ</span></button>
+        <button class="nav-btn" data-tab="create"><i class="fa-solid fa-file-invoice-dollar"></i> <span>નવું બિલ બનાવો</span></button>
+        <button class="nav-btn" data-tab="invoices"><i class="fa-solid fa-list-check"></i> <span>બિલ અને બેલેન્સ</span></button>
+        <button class="nav-btn" data-tab="clients"><i class="fa-solid fa-users"></i> <span>ગ્રાહક ખાતાવહી</span></button>
+        <button class="nav-btn" data-tab="settings"><i class="fa-solid fa-gear"></i> <span>બિઝનેસ માહિતી</span></button>
+      </nav>
+
+      <div class="db-status-card" id="dbStatusCard">
+        <span class="dot" id="dbDot"></span>
+        <div>
+          <div class="db-title" id="dbStatusTitle">Firebase જોડાઈ રહ્યું છે...</div>
+          <div class="db-sub" id="dbStatusSub">pocketweb-billing-software</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar no-print">
+        <div>
+          <h1 id="pageTitle">ડેશબોર્ડ</h1>
+          <p class="subtitle">Dax Chauhan • Lead Web Developer • PocketWeb Billing & Balance System</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" id="exportCsvBtn"><i class="fa-solid fa-file-csv"></i> CSV</button>
+          <button class="btn btn-primary" onclick="switchTab('create')"><i class="fa-solid fa-plus"></i> નવું બિલ</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card revenue">
+            <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div>
+              <div class="stat-label">કુલ બિલિંગ (Total Revenue)</div>
+              <div class="stat-value" id="statTotalRevenue">₹0</div>
+            </div>
+          </div>
+          <div class="stat-card paid">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <div class="stat-label">મળેલ રકમ (Paid)</div>
+              <div class="stat-value" id="statTotalPaid">₹0</div>
+            </div>
+          </div>
+          <div class="stat-card pending">
+            <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+            <div>
+              <div class="stat-label">બાકી બેલેન્સ (Pending Balance)</div>
+              <div class="stat-value" id="statTotalPending">₹0</div>
+            </div>
+          </div>
+          <div class="stat-card count">
+            <div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div>
+            <div>
+              <div class="stat-label">કુલ બિલ (Invoices)</div>
+              <div class="stat-value" id="statInvoiceCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>તાજેતરના બિલ (Recent Invoices)</h2>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('invoices')">બધા જુઓ</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>બિલ નં.</th>
+                  <th>તારીખ</th>
+                  <th>ગ્રાહકનું નામ</th>
+                  <th>કુલ રકમ</th>
+                  <th>બાકી બેલેન્સ</th>
+                  <th>સ્થિતિ</th>
+                  <th>ક્રિયા</th>
+                </tr>
+              </thead>
+              <tbody id="recentInvoicesBody">
+                <tr><td colspan="7" class="empty-cell">હજી સુધી કોઈ બિલ નથી.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CREATE INVOICE -->
+      <section class="tab-panel" id="tab-create">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="formHeading">નવું બિલ બનાવો (Create New Invoice)</h2>
+            <button class="btn btn-sm btn-outline" id="resetFormBtn"><i class="fa-solid fa-rotate-left"></i> રીસેટ</button>
+          </div>
+
+          <form id="invoiceForm">
+            <input type="hidden" id="editInvoiceId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>બિલ નંબર (Invoice No.)</label>
+                <input type="text" id="invoiceNo" required placeholder="PW-2026-001" />
+              </div>
+              <div class="form-group">
+                <label>તારીખ (Date)</label>
+                <input type="date" id="invoiceDate" required />
+              </div>
+              <div class="form-group">
+                <label>ગ્રાહકનું નામ (Client Name) *</label>
+                <input type="text" id="clientName" required placeholder="દા.ત. રાજેશભાઈ પટેલ" />
+              </div>
+              <div class="form-group">
+                <label>મોબાઇલ નંબર (WhatsApp No.)</label>
+                <input type="tel" id="clientPhone" placeholder="દા.ત. 9876543210" />
+              </div>
+              <div class="form-group">
+                <label>બિઝનેસ / કંપનીનું નામ</label>
+                <input type="text" id="clientCompany" placeholder="દા.ત. RK Enterprise" />
+              </div>
+              <div class="form-group">
+                <label>શહેર / સરનામું</label>
+                <input type="text" id="clientAddress" placeholder="સુરત, ગુજરાત" />
+              </div>
+            </div>
+
+            <div class="items-section">
+              <div class="items-header">
+                <h3>સેવાઓ / વસ્તુઓ (Services & Items)</h3>
+                <button type="button" class="btn btn-sm btn-outline" id="addItemBtn"><i class="fa-solid fa-plus"></i> લાઇન ઉમેરો</button>
+              </div>
+              <div class="table-wrap">
+                <table class="items-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 42%;">સેવા / વિગત</th>
+                      <th style="width: 14%;">જથ્થો (Qty)</th>
+                      <th style="width: 18%;">દર (Rate ₹)</th>
+                      <th style="width: 18%;">રકમ (₹)</th>
+                      <th style="width: 8%;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="itemsBody"></tbody>
+                </table>
+              </div>
+              <div class="quick-services">
+                <span>ઝડપી ઉમેરો:</span>
+                <button type="button" class="chip" onclick="addQuickService('Multi-Page Website Development', 5000)">+ Multi-Page Website (₹5,000)</button>
+                <button type="button" class="chip" onclick="addQuickService('E-Commerce & Admin Panel', 12000)">+ E-Commerce + Admin (₹12,000)</button>
+                <button type="button" class="chip" onclick="addQuickService('WhatsApp Order Integration', 1500)">+ WhatsApp Order (₹1,500)</button>
+                <button type="button" class="chip" onclick="addQuickService('Firebase Database Setup', 2500)">+ Firebase Setup (₹2,500)</button>
+              </div>
+            </div>
+
+            <div class="totals-grid">
+              <div class="form-group">
+                <label>નોંધ / પેમેન્ટ શરતો (Notes)</label>
+                <textarea id="invoiceNotes" rows="4" placeholder="UPI / Google Pay / Bank Transfer દ્વારા પેમેન્ટ સ્વીકાર્ય છે."></textarea>
+              </div>
+              <div class="totals-box">
+                <div class="total-row">
+                  <span>સબ-ટોટલ (Subtotal)</span>
+                  <strong id="subTotalText">₹0.00</strong>
+                </div>
+                <div class="total-row">
+                  <span>ડિસ્કાઉન્ટ (₹)</span>
+                  <input type="number" id="discountInput" min="0" value="0" class="mini-input" />
+                </div>
+                <div class="total-row">
+                  <span>GST (%)</span>
+                  <input type="number" id="gstInput" min="0" max="28" value="0" class="mini-input" />
+                </div>
+                <div class="total-row grand">
+                  <span>કુલ રકમ (Grand Total)</span>
+                  <strong id="grandTotalText">₹0.00</strong>
+                </div>
+                <div class="total-row">
+                  <span>મળેલ રકમ (Paid Amount ₹)</span>
+                  <input type="number" id="paidInput" min="0" value="0" class="mini-input" />
+                </div>
+                <div class="total-row balance">
+                  <span>બાકી બેલેન્સ (Balance Due)</span>
+                  <strong id="balanceText">₹0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-floppy-disk"></i> બિલ સેવ કરો</button>
+              <button type="button" class="btn btn-outline btn-lg" id="previewBeforeSaveBtn"><i class="fa-solid fa-eye"></i> પ્રિવ્યૂ જુઓ</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: INVOICES LIST -->
+      <section class="tab-panel" id="tab-invoices">
+        <div class="card">
+          <div class="card-header wrap">
+            <h2>બધા બિલ અને બેલેન્સ (All Invoices)</h2>
+            <div class="filters">
+              <input type="text" id="searchInput" placeholder="નામ, ફોન કે બિલ નં. શોધો..." class="search-input" />
+              <select id="statusFilter" class="select-input">
+                <option value="all">બધા સ્ટેટસ</option>
+                <option value="Paid">પૂર્ણ ચૂકવેલ (Paid)</option>
+                <option value="Partial">અધૂરું ચૂકવેલ (Partial)</option>
+                <option value="Pending">બાકી (Pending)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>બિલ નં.</th>
+                  <th>તારીખ</th>
+                  <th>ગ્રાહક</th>
+                  <th>ફોન</th>
+                  <th>કુલ રકમ</th>
+                  <th>મળેલ</th>
+                  <th>બાકી બેલેન્સ</th>
+                  <th>સ્થિતિ</th>
+                  <th>ક્રિયાઓ</th>
+                </tr>
+              </thead>
+              <tbody id="allInvoicesBody">
+                <tr><td colspan="9" class="empty-cell">લોડ થઈ રહ્યું છે...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CLIENTS LEDGER -->
+      <section class="tab-panel" id="tab-clients">
+        <div class="card">
+          <div class="card-header">
+            <h2>ગ્રાહક ખાતાવહી (Client Balance Ledger)</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ગ્રાહકનું નામ</th>
+                  <th>મોબાઇલ નં.</th>
+                  <th>કુલ બિલ સંખ્યા</th>
+                  <th>કુલ બિલિંગ</th>
+                  <th>મળેલ રકમ</th>
+                  <th>કુલ બાકી બેલેન્સ</th>
+                </tr>
+              </thead>
+              <tbody id="clientsBody">
+                <tr><td colspan="6" class="empty-cell">હજી કોઈ ગ્રાહક ડેટા નથી.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: BUSINESS SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="business-card-preview">
+          <div class="bc-left">
+            <div class="bc-brand">POCKET<span>WEB</span></div>
+            <div class="bc-sub">Custom Web Solutions</div>
+            <div class="bc-owner">
+              <strong>Dax Chauhan</strong>
+              <span>Lead Web Developer</span>
+            </div>
+          </div>
+          <div class="bc-right">
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Professional Multi-Page Websites</li>
+              <li><i class="fa-solid fa-check"></i> E-Commerce & Admin Panels</li>
+              <li><i class="fa-solid fa-check"></i> Modern HTML, CSS & JavaScript</li>
+              <li><i class="fa-solid fa-check"></i> WhatsApp Order Integration</li>
+            </ul>
+            <div class="bc-contact">
+              <div><i class="fa-solid fa-phone"></i> 8980370599 / 9033002275 / 8140585895</div>
+              <div><i class="fa-solid fa-envelope"></i> daxchauhan200@gmail.com</div>
+              <div><i class="fa-solid fa-globe"></i> daxchauhan200-dot.github.io/pocket-web</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h2>Firebase ડેટાબેઝ માહિતી</h2>
+          <p style="color: var(--muted); margin-top: 8px;">
+            પ્રોજેક્ટ ID: <strong>pocketweb-billing-software</strong><br />
+            કલેક્શન નામ: <strong>invoices</strong> (Cloud Firestore)<br />
+            સુરક્ષા: જો Firebase ઓફલાઇન હોય અથવા Firestore નિયમો સેટ ન થયા હોય, તો સોફ્ટવેર આપોઆપ <strong>localStorage</strong> માં ડેટા સુરક્ષિત રાખશે.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Print / Preview Modal -->
+  <div class="modal-overlay no-print" id="invoiceModal">
+    <div class="modal-content">
+      <div class="modal-toolbar no-print">
+        <h3>બિલ પ્રિવ્યૂ (Invoice Preview)</h3>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> પ્રિન્ટ / PDF</button>
+          <button class="btn btn-outline" id="closeModalBtn"><i class="fa-solid fa-xmark"></i> બંધ કરો</button>
+        </div>
+      </div>
+      <div id="printArea" class="print-invoice"></div>
+    </div>
+  </div>
+
+  <!-- Firebase v10 Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
