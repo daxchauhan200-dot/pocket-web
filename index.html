@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="gu" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PocketWeb — Custom Web Solutions | Dax Chauhan</title>
+  <meta name="description" content="Clean, modern multi-page websites, E-Commerce, Admin Panels, Billing Software, PWA Apps & WhatsApp Order Integration by Dax Chauhan." />
+  <meta name="theme-color" content="#143A3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="PocketWeb" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- 3 CLEAN BUILT-IN THEMES ---------- */
+    :root, [data-theme="emerald"] {
+      --bg: #F2F4F3;
+      --bg-alt: #E7ECEA;
+      --surface: #FFFFFF;
+      --primary: #143A3A;
+      --primary-hover: #0F2D2D;
+      --accent: #C48F47;
+      --accent-soft: #F7F1E6;
+      --ink: #1F2A2A;
+      --muted: #5C6B6B;
+      --line: #DCE3E0;
+      --shadow: 0 8px 24px rgba(20, 58, 58, 0.06);
+      --ok: #1B6E4A;
+      --err: #A33131;
+      --header-bg: rgba(242, 244, 243, 0.94);
+    }
+    [data-theme="ivory"] {
+      --bg: #F5F1E8;
+      --bg-alt: #EAE2D3;
+      --surface: #FCFBF8;
+      --primary: #1A2B48;
+      --primary-hover: #121E33;
+      --accent: #B8924E;
+      --accent-soft: #F3EBDC;
+      --ink: #232E3E;
+      --muted: #5C6675;
+      --line: #DDD4C3;
+      --shadow: 0 8px 24px rgba(26, 43, 72, 0.07);
+      --header-bg: rgba(245, 241, 232, 0.94);
+    }
+    [data-theme="dark"] {
+      --bg: #13191B;
+      --bg-alt: #1A2326;
+      --surface: #1F2A2E;
+      --primary: #D1A054;
+      --primary-hover: #DFB36B;
+      --accent: #3C9A96;
+      --accent-soft: rgba(60, 154, 150, 0.16);
+      --ink: #ECEFF0;
+      --muted: #9FB0B3;
+      --line: #2F3E43;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --header-bg: rgba(19, 25, 27, 0.94);
+    }
+
+    :root {
+      --radius: 16px;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 74px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body.font-large { font-size: 17.5px; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: 0.96rem; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Minimal Clean Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--accent); flex-shrink: 0; }
+    .brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--primary); line-height: 1.1; }
+    [data-theme="dark"] .brand strong { color: #F4ECE0; }
+    .brand span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; letter-spacing: 0.3px; }
+
+    .nav-desktop { display: none; align-items: center; gap: 4px; }
+    .nav-link {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--bg-alt); }
+    .nav-link.active { color: #fff; background: var(--primary); }
+    [data-theme="dark"] .nav-link.active { color: #13191B; }
+
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-alt); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 20px; border-radius: 999px; border: 1.5px solid transparent;
+      font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      transition: transform 0.12s, background 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    [data-theme="dark"] .btn-primary { color: #13191B; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #162222; }
+    .btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+    .btn-block { width: 100%; }
+
+    /* Clean Slide-Over Menu (All 16 pages + Smart Search) */
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 25, 25, 0.45); backdrop-filter: blur(2px); z-index: 90; }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -340px; width: min(90vw, 320px); height: 100%;
+      background: var(--surface); border-left: 1px solid var(--line);
+      z-index: 100; transition: right 0.25s ease; display: flex; flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.16);
+    }
+    .drawer.open { right: 0; }
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-search { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .drawer-search input {
+      width: 100%; padding: 10px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); outline: none;
+    }
+    .drawer-list { flex: 1; overflow-y: auto; padding: 12px; display: grid; gap: 4px; align-content: start; }
+    .drawer-list button {
+      text-align: left; padding: 10px 14px; border-radius: 10px;
+      border: 0; background: transparent; color: var(--ink); font-weight: 500; cursor: pointer;
+    }
+    .drawer-list button:hover { background: var(--bg-alt); }
+    .drawer-list button.active { background: var(--primary); color: #fff; font-weight: 600; }
+    [data-theme="dark"] .drawer-list button.active { color: #13191B; }
+    .drawer-foot { padding: 14px 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+
+    /* Search Modal */
+    .search-modal {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      align-items: flex-start; justify-content: center; padding: 72px 16px 20px;
+      background: rgba(15, 25, 25, 0.5); backdrop-filter: blur(3px);
+    }
+    .search-modal.open { display: flex; }
+    .search-card {
+      width: 100%; max-width: 520px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+    .search-results { display: grid; gap: 4px; margin-top: 12px; max-height: 320px; overflow-y: auto; }
+    .search-results button {
+      text-align: left; padding: 10px 12px; border-radius: 10px; border: 0;
+      background: transparent; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .search-results button:hover { background: var(--bg-alt); }
+
+    /* Pages & Generous Spacing */
+    .page-view { display: none; animation: fadeUp 0.22s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section { padding: 54px 0; }
+    .eyebrow {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--primary); background: var(--accent-soft);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    [data-theme="dark"] .eyebrow { color: #F0CFA0; }
+
+    h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.24; }
+    h1 { font-size: clamp(1.9rem, 4.4vw, 3.1rem); letter-spacing: -0.3px; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); margin-bottom: 10px; }
+    h3 { font-size: 1.16rem; margin-bottom: 6px; }
+    .lead { color: var(--muted); font-size: 1.04rem; max-width: 620px; }
+
+    /* Airy Hero */
+    .hero { padding: 56px 0 42px; text-align: center; }
+    .hero .lead { margin: 14px auto 0; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .hero-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      max-width: 640px; margin: 40px auto 0; padding-top: 26px; border-top: 1px solid var(--line);
+    }
+    .hero-metrics strong { display: block; font-family: var(--serif); font-size: 1.55rem; color: var(--primary); }
+    .hero-metrics span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Grids & Airy Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card.featured { border: 2px solid var(--accent); }
+    .icon-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 14px;
+    }
+    .price { font-family: var(--serif); font-size: 1.85rem; color: var(--primary); margin: 8px 0 14px; }
+    .check-list { list-style: none; display: grid; gap: 9px; margin: 12px 0 20px; font-size: 0.92rem; color: var(--muted); }
+    .check-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* Feature Hub Tiles on Home */
+    .hub-tile {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; text-align: left; transition: transform 0.14s, border-color 0.18s;
+      color: var(--ink);
+    }
+    .hub-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .hub-tile span.ico { font-size: 1.35rem; }
+    .hub-tile strong { display: block; font-size: 0.94rem; }
+    .hub-tile small { color: var(--muted); font-size: 0.78rem; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); background: var(--surface); }
+    .field textarea { min-height: 100px; resize: vertical; }
+
+    .notice {
+      padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; margin: 12px 0;
+      border: 1px solid var(--line); background: var(--accent-soft); color: var(--ink);
+    }
+    .notice.ok { background: #E9F6F0; border-color: #9ED3BA; color: var(--ok); }
+    .notice.err { background: #FCECEC; border-color: #E5B4B4; color: var(--err); }
+
+    /* FAQ */
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q {
+      width: 100%; text-align: left; border: 0; background: transparent; padding: 16px 20px;
+      font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 20px 16px; color: var(--muted); font-size: 0.93rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* AI Chat */
+    .chat-box {
+      height: 320px; overflow-y: auto; padding: 16px; background: var(--bg);
+      border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
+    }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 0.92rem; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+    [data-theme="dark"] .msg.user { color: #13191B; }
+    .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+
+    /* Calc */
+    .calc-opt {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer;
+    }
+    .calc-opt input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .calc-total {
+      background: var(--primary); color: #fff; border-radius: 16px; padding: 24px; text-align: center;
+    }
+    [data-theme="dark"] .calc-total { color: #13191B; }
+    .calc-total strong { display: block; font-family: var(--serif); font-size: 2.2rem; margin: 6px 0; }
+
+    pre.code-box {
+      background: #141E20; color: #EAEFEF; padding: 16px; border-radius: 12px;
+      overflow-x: auto; font-size: 0.8rem; line-height: 1.5;
+    }
+
+    /* Install Banner (subtle & clean) */
+    .pwa-pill-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 14px;
+      padding: 12px 16px; margin-top: 16px; box-shadow: var(--shadow);
+    }
+    .pwa-pill-banner.show { display: flex; flex-wrap: wrap; }
+
+    /* Bottom App Nav (Mobile) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 55; padding: 6px 4px;
+    }
+    .bottom-nav button {
+      background: transparent; border: 0; color: var(--muted);
+      font-size: 0.7rem; font-weight: 600; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; padding: 4px; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--primary); }
+    .bottom-nav button span.ico { font-size: 1.15rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line); background: var(--bg-alt);
+      padding: 40px 0 28px; margin-top: 40px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    footer h4 { font-family: var(--serif); font-size: 1rem; margin-bottom: 10px; }
+    footer a, footer button.flink {
+      display: block; background: transparent; border: 0; color: var(--muted);
+      font-size: 0.88rem; padding: 3px 0; cursor: pointer; text-align: left;
+    }
+    footer a:hover, footer button.flink:hover { color: var(--primary); }
+    .copy-bar {
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    #toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%);
+      background: var(--primary); color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; z-index: 200; display: none; box-shadow: var(--shadow);
+    }
+    [data-theme="dark"] #toast { color: #13191B; }
+
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid .full { grid-column: 1 / -1; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+    @media (min-width: 980px) {
+      body { padding-bottom: 0; }
+      .nav-desktop { display: flex; }
+      .bottom-nav { display: none; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      #toast { bottom: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clean Minimal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="navigate('home')">
+        <img src="./logo.png" alt="PocketWeb" />
+        <div>
+          <strong id="hdrBrand">PocketWeb</strong>
+          <span id="hdrTagline">Custom Web Solutions</span>
+        </div>
+      </div>
+
+      <nav class="nav-desktop">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')" data-i18n="navHome">હોમ</button>
+        <button class="nav-link" data-page="services" onclick="navigate('services')" data-i18n="navServices">સેવાઓ</button>
+        <button class="nav-link" data-page="packages" onclick="navigate('packages')" data-i18n="navPackages">પેકેજ</button>
+        <button class="nav-link" data-page="portfolio" onclick="navigate('portfolio')" data-i18n="navPortfolio">પોર્ટફોલિયો</button>
+        <button class="nav-link" data-page="order" onclick="navigate('order')" data-i18n="navOrder">ઓર્ડર</button>
+        <button class="nav-link" data-page="contact" onclick="navigate('contact')" data-i18n="navContact">સંપર્ક</button>
+      </nav>
+
+      <div class="hdr-actions">
+        <button class="icon-btn" onclick="openSearch()" title="Smart Search (Ctrl+K)" aria-label="Search">🔍</button>
+        <button class="icon-btn" onclick="cycleTheme()" id="themeBtn" title="Change Theme" aria-label="Theme">🎨</button>
+        <a class="btn btn-accent btn-sm" id="hdrAdminBtn" href="./admin-pw-control-7x9k.html" style="display:none;">⚙️ Admin</a>
+        <button class="btn btn-primary btn-sm" onclick="navigate('account')" id="hdrAccountBtn">લોગિન</button>
+        <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="All pages">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Menu (Clean home for all 16 pages) -->
+  <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-family:var(--serif);font-size:1.1rem;">બધા પેજ (16)</strong>
+        <div style="font-size:0.74rem;color:var(--muted);">PocketWeb Navigation</div>
+      </div>
+      <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-search">
+      <input type="text" id="drawerSearch" placeholder="પેજ શોધો..." oninput="renderDrawerList(this.value)" />
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+    <div class="drawer-foot">
+      <button class="btn btn-accent btn-sm btn-block" onclick="triggerInstall()">📲 એપ ઇન્સ્ટોલ કરો</button>
+      <a class="btn btn-outline btn-sm btn-block" href="./admin-pw-control-7x9k.html">🔐 એડમિન પેનલ</a>
+    </div>
+  </aside>
+
+  <!-- Smart Search Modal -->
+  <div class="search-modal" id="searchModal" onclick="if(event.target===this) closeSearch()">
+    <div class="search-card">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="modalSearchInput" placeholder="કોઈ પણ પેજ, સેવા કે ટૂલ શોધો... (દા.ત. ઓર્ડર, AI, API)" oninput="renderSearchResults(this.value)" style="flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none;" />
+        <button class="icon-btn" onclick="closeSearch()">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Subtle PWA Install Banner -->
+    <div class="pwa-pill-banner" id="pwaBanner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./logo.png" alt="PocketWeb" style="width:36px;height:36px;border-radius:9px;" />
+        <div>
+          <strong style="font-size:0.92rem;">PocketWeb એપ ઇન્સ્ટોલ કરો</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Play Store વગર સીધી હોમ સ્ક્રીન પર ઝડપી એપ</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="triggerInstall()">Install</button>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="document.getElementById('pwaBanner').classList.remove('show')">✕</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 1: HOME (CLEAN & SPACIOUS) ==================== -->
+    <section class="page-view active" id="page-home">
+      <div class="hero">
+        <span class="eyebrow" id="heroAnnounce">PocketWeb • Custom Web Solutions</span>
+        <h1 id="heroTitle">તમારા વ્યવસાય માટે સાફ, ઝડપી અને ક્લાસિકલ વેબસાઈટ</h1>
+        <p class="lead" id="heroSubtitle">
+          મોબાઈલ અને કોમ્પ્યુટર બંને પર પરફેક્ટ ચાલતી વેબસાઈટ, ઇન્સ્ટોલેબલ એપ (PWA), Firebase લાઈવ ઓર્ડર અને એડમિન પેનલ — બધું એકદમ વ્યવસ્થિત અને સરળ.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="navigate('order')">🚀 નવો ઓર્ડર કરો</button>
+          <button class="btn btn-outline" onclick="navigate('pwa-app')">📲 એપ ઇન્સ્ટોલ કરો</button>
+          <a class="btn btn-accent" id="heroWaBtn" href="https://wa.me/918980370599?text=Namaste%20PocketWeb!" target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>16</strong><span>વ્યવસ્થિત પેજ</span></div>
+          <div><strong>3</strong><span>ક્લાસિકલ થીમ</span></div>
+          <div><strong>PWA</strong><span>સીધી મોબાઈલ એપ</span></div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+          <div>
+            <h2>મુખ્ય સેવાઓ</h2>
+            <p class="lead">વ્યવસાય માટે જરૂરી ચારેય કોર વેબ સોલ્યુશન.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('packages')">બધા પેકેજ જુઓ →</button>
+        </div>
+        <div class="grid-4" id="homeServicesGrid"></div>
+      </div>
+
+      <div class="section" style="padding-top:10px;">
+        <h2 style="margin-bottom:18px;">ઝડપી ટૂલ્સ અને પેજ</h2>
+        <div class="grid-4">
+          <button class="hub-tile" onclick="navigate('calculator')"><span class="ico">🧮</span><div><strong>કિંમત અંદાજ</strong><small>30 સેકન્ડમાં બજેટ</small></div></button>
+          <button class="hub-tile" onclick="navigate('track-order')"><span class="ico">🔍</span><div><strong>ઓર્ડર ટ્રેક</strong><small>લાઈવ સ્ટેટસ જુઓ</small></div></button>
+          <button class="hub-tile" onclick="navigate('ai-assistant')"><span class="ico">🤖</span><div><strong>AI આસિસ્ટન્ટ</strong><small>ઝડપી પ્રશ્ન-જવાબ</small></div></button>
+          <button class="hub-tile" onclick="navigate('account')"><span class="ico">⚙️</span><div><strong>લોગિન & થીમ</strong><small>એકાઉન્ટ અને સેટિંગ</small></div></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: ABOUT ==================== -->
+    <section class="page-view" id="page-about">
+      <div class="section">
+        <span class="eyebrow">About Us</span>
+        <h2>Dax Chauhan — Lead Web Developer</h2>
+        <p class="lead" style="margin-bottom:24px;">PocketWeb નો ધ્યેય દરેક વેપારી અને બ્રાન્ડને આધુનિક, વિશ્વસનીય અને વાપરવામાં સરળ ડિજિટલ ઓળખ આપવાનો છે.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>અમારો અભિગમ</h3>
+            <p style="color:var(--muted);">અમે બિનજરૂરી ભીડભાડ વગરની, ક્લીન અને ઝડપી વેબસાઈટ બનાવીએ છીએ જે મોબાઈલમાં એપ જેવી ચાલે અને ગ્રાહકને સીધો ઓર્ડર કરવા પ્રેરે.</p>
+            <ul class="check-list">
+              <li>ક્લાસિકલ, આંખોને શાંત લાગે તેવી 3 થીમ</li>
+              <li>Firebase લાઈવ ઓર્ડર અને બિલિંગ એડમિન</li>
+              <li>સીધા ક્લિકેબલ કૉલ, ઈમેલ અને WhatsApp</li>
+              <li>Android, iPhone અને PC બધા પર 100% ફિટ</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>બિઝનેસ વિગતો</h3>
+            <p style="margin:10px 0;"><strong>બ્રાન્ડ:</strong> PocketWeb — Custom Web Solutions</p>
+            <p style="margin:10px 0;"><strong>Lead Developer:</strong> <span id="aboutFounder">Dax Chauhan</span></p>
+            <p style="margin:10px 0;"><strong>હોદ્દો:</strong> <span id="aboutRole">Lead Web Developer</span></p>
+            <p style="margin:10px 0;"><strong>સ્થળ:</strong> <span id="aboutLoc">Surat, Gujarat, India</span></p>
+            <p style="margin:10px 0;"><strong>ટેકનોલોજી:</strong> HTML5, CSS3, JavaScript, PWA, Firebase</p>
+            <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="navigate('contact')">સંપર્ક</button>
+              <button class="btn btn-outline btn-sm" onclick="navigate('portfolio')">પ્રોજેક્ટ્સ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SERVICES ==================== -->
+    <section class="page-view" id="page-services">
+      <div class="section">
+        <span class="eyebrow">Services</span>
+        <h2>અમારી સંપૂર્ણ વેબ સેવાઓ</h2>
+        <div class="grid-2" id="servicesFullGrid" style="margin-top:22px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: PACKAGES ==================== -->
+    <section class="page-view" id="page-packages">
+      <div class="section">
+        <span class="eyebrow">Pricing</span>
+        <h2>સરળ અને પારદર્શક પેકેજ</h2>
+        <div class="grid-3" id="packagesGrid" style="margin-top:22px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: PORTFOLIO ==================== -->
+    <section class="page-view" id="page-portfolio">
+      <div class="section">
+        <span class="eyebrow">Portfolio</span>
+        <h2>તૈયાર પ્રોજેક્ટ્સ અને ડેમો</h2>
+        <div class="grid-3" id="portfolioGrid" style="margin-top:22px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: PROCESS ==================== -->
+    <section class="page-view" id="page-process">
+      <div class="section">
+        <span class="eyebrow">Workflow</span>
+        <h2>સરળ 4-સ્ટેપમાં લાઈવ વેબસાઈટ</h2>
+        <div class="grid-4" style="margin-top:22px;">
+          <div class="card"><div class="icon-badge">1</div><h3>ચર્ચા</h3><p style="color:var(--muted);font-size:0.9rem;">જરૂરિયાત, થીમ અને ફીચર્સ નક્કી કરીએ.</p></div>
+          <div class="card"><div class="icon-badge">2</div><h3>ડિઝાઇન</h3><p style="color:var(--muted);font-size:0.9rem;">ક્લીન અને મોબાઈલ-ફિટ ડેમો બનાવીએ.</p></div>
+          <div class="card"><div class="icon-badge">3</div><h3>કનેક્શન</h3><p style="color:var(--muted);font-size:0.9rem;">Firebase, PWA એપ અને WhatsApp જોડીએ.</p></div>
+          <div class="card"><div class="icon-badge">4</div><h3>લોન્ચ</h3><p style="color:var(--muted);font-size:0.9rem;">લાઈવ કરીને સંપૂર્ણ સપોર્ટ આપીએ.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: WHY US ==================== -->
+    <section class="page-view" id="page-why-us">
+      <div class="section">
+        <span class="eyebrow">Why PocketWeb</span>
+        <h2>ગ્રાહકો અમને કેમ પસંદ કરે છે?</h2>
+        <div class="grid-3" style="margin-top:22px;">
+          <div class="card"><h3>✨ સાફ અને શાંત UI</h3><p style="color:var(--muted);">કોઈ ભીડભાડ નહીં — વાપરવામાં એકદમ સરળ અને પ્રીમિયમ અનુભવ.</p></div>
+          <div class="card"><h3>📲 ઇન્સ્ટોલેબલ એપ</h3><p style="color:var(--muted);">વેબસાઈટમાંથી સીધી Android, iPhone અને PC એપ બને છે.</p></div>
+          <div class="card"><h3>🔐 લાઈવ એડમિન</h3><p style="color:var(--muted);">ઓર્ડર, બિલિંગ, લેજર અને વેબસાઈટ બધું એક જ પેનલથી કંટ્રોલ.</p></div>
+          <div class="card"><h3>⚡ ઝડપી સ્પીડ</h3><p style="color:var(--muted);">ઓછી ફાઈલો અને સ્માર્ટ કેશિંગથી તરત લોડ થાય છે.</p></div>
+          <div class="card"><h3>🎨 3 થીમ સપોર્ટ</h3><p style="color:var(--muted);">Emerald Classical, Warm Ivory અને Soft Dark મોડ.</p></div>
+          <div class="card"><h3>🤝 સીધો સપોર્ટ</h3><p style="color:var(--muted);">સીધો કૉલ અને WhatsApp પર ઝડપી ઉકેલ.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: PWA APP ==================== -->
+    <section class="page-view" id="page-pwa-app">
+      <div class="section">
+        <span class="eyebrow">PWA App</span>
+        <h2>વેબસાઈટમાંથી સીધી એપ ઇન્સ્ટોલ કરો</h2>
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="card featured" style="text-align:center;">
+            <img src="./logo.png" alt="PocketWeb App" style="width:84px;height:84px;margin:0 auto 12px;border-radius:18px;border:1px solid var(--accent);" />
+            <h3>PocketWeb App</h3>
+            <p style="color:var(--muted);font-size:0.92rem;margin-bottom:16px;">manifest.json અને Service Worker સાથે Play Store વગર સીધી એપ!</p>
+            <button class="btn btn-primary btn-block" onclick="triggerInstall()">📲 હમણાં એપ ઇન્સ્ટોલ કરો</button>
+            <div id="pwaStatusText" class="notice" style="margin-top:14px;text-align:left;"></div>
+          </div>
+          <div class="card">
+            <h3>ઇન્સ્ટોલ કરવાની રીત</h3>
+            <ul class="check-list">
+              <li><strong>Android / Chrome:</strong> "Install" બટન દબાવો અથવા ⋮ મેનુ → Add to Home screen.</li>
+              <li><strong>iPhone / Safari:</strong> Share (⬆️) → Add to Home Screen.</li>
+              <li><strong>Windows / Mac:</strong> એડ્રેસ બારમાં Install (💻) આઇકોન દબાવો.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: ORDER ==================== -->
+    <section class="page-view" id="page-order">
+      <div class="section">
+        <span class="eyebrow">New Order</span>
+        <h2>ઓર્ડર નોંધાવો</h2>
+        <p class="lead" style="margin-bottom:20px;">અહીંથી મોકલેલો ઓર્ડર સીધો Firebase દ્વારા એડમિન પેનલમાં લાઈવ દેખાશે.</p>
+        <div class="card">
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="form-grid">
+              <div class="field"><label>તમારું નામ *</label><input type="text" id="ordName" required placeholder="રાજેશ પટેલ" /></div>
+              <div class="field"><label>મોબાઈલ / WhatsApp *</label><input type="tel" id="ordPhone" required placeholder="10 અંકનો નંબર" /></div>
+              <div class="field"><label>ઈમેલ (વૈકલ્પિક)</label><input type="email" id="ordEmail" placeholder="you@gmail.com" /></div>
+              <div class="field"><label>વ્યવસાયનું નામ</label><input type="text" id="ordBusiness" /></div>
+              <div class="field">
+                <label>સેવા પસંદ કરો *</label>
+                <select id="ordService" required>
+                  <option value="Professional Multi-Page Website">Professional Multi-Page Website</option>
+                  <option value="PocketWeb Pro + PWA App">PocketWeb Pro + PWA App</option>
+                  <option value="E-Commerce & Admin Panel">E-Commerce & Admin Panel</option>
+                  <option value="Billing Software & Ledger">Billing Software & Ledger</option>
+                  <option value="WhatsApp Order Integration">WhatsApp Order Integration</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>અંદાજિત બજેટ</label>
+                <select id="ordBudget">
+                  <option value="₹2,000 - ₹4,000">₹2,000 - ₹4,000</option>
+                  <option value="₹4,000 - ₹7,000">₹4,000 - ₹7,000</option>
+                  <option value="₹7,000 - ₹12,000">₹7,000 - ₹12,000</option>
+                  <option value="₹12,000+">₹12,000+</option>
+                </select>
+              </div>
+              <div class="field full"><label>વધુ વિગત</label><textarea id="ordNotes" placeholder="તમારી જરૂરિયાત લખો..."></textarea></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="btnOrderSubmit">✅ ઓર્ડર સબમિટ કરો</button>
+              <button type="button" class="btn btn-accent" onclick="sendOrderToWhatsAppDirect()">💬 સીધો WhatsApp</button>
+            </div>
+            <div id="orderMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10: TRACK ORDER ==================== -->
+    <section class="page-view" id="page-track-order">
+      <div class="section">
+        <span class="eyebrow">Order Tracker</span>
+        <h2>તમારો ઓર્ડર ટ્રેક કરો</h2>
+        <div class="card" style="margin-top:18px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input type="text" id="trackInput" placeholder="PW-2026-XXXX" style="flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);" />
+            <button class="btn btn-primary" onclick="trackOrder()">🔍 શોધો</button>
+          </div>
+          <div id="trackResult" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11: CALCULATOR ==================== -->
+    <section class="page-view" id="page-calculator">
+      <div class="section">
+        <span class="eyebrow">Estimator</span>
+        <h2>કિંમત અંદાજ કેલ્ક્યુલેટર</h2>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card" style="display:grid;gap:10px;" id="calcOptions">
+            <label class="calc-opt"><span>બેઝિક બિઝનેસ વેબસાઈટ</span><span>₹2,999 <input type="checkbox" value="2999" data-label="બેઝિક વેબસાઈટ" checked onchange="calcUpdate()" /></span></label>
+            <label class="calc-opt"><span>15+ ઇન્ટરેક્ટિવ પેજ (એક ફાઈલમાં)</span><span>₹1,500 <input type="checkbox" value="1500" data-label="15+ પેજ" onchange="calcUpdate()" /></span></label>
+            <label class="calc-opt"><span>PWA ઇન્સ્ટોલેબલ એપ</span><span>₹1,200 <input type="checkbox" value="1200" data-label="PWA એપ" onchange="calcUpdate()" /></span></label>
+            <label class="calc-opt"><span>Firebase + એડમિન પેનલ</span><span>₹2,000 <input type="checkbox" value="2000" data-label="Firebase + Admin" onchange="calcUpdate()" /></span></label>
+            <label class="calc-opt"><span>બિલિંગ સોફ્ટવેર + લેજર</span><span>₹1,800 <input type="checkbox" value="1800" data-label="બિલિંગ સોફ્ટવેર" onchange="calcUpdate()" /></span></label>
+            <label class="calc-opt"><span>WhatsApp ઓર્ડર કાર્ટ</span><span>₹900 <input type="checkbox" value="900" data-label="WhatsApp કાર્ટ" onchange="calcUpdate()" /></span></label>
+            <label class="calc-opt"><span>AI આસિસ્ટન્ટ + પબ્લિક API</span><span>₹1,200 <input type="checkbox" value="1200" data-label="AI + API" onchange="calcUpdate()" /></span></label>
+          </div>
+          <div style="display:grid;gap:14px;align-content:start;">
+            <div class="calc-total">
+              <div style="font-size:0.84rem;opacity:0.85;">અંદાજિત કુલ ખર્ચ</div>
+              <strong id="calcAmount">₹2,999</strong>
+              <div style="font-size:0.8rem;opacity:0.8;">જરૂરિયાત મુજબ અંતિમ કિંમત નક્કી થશે.</div>
+            </div>
+            <div class="card">
+              <ul id="calcSummaryList" class="check-list" style="margin-top:0;"></ul>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="sendCalcToOrder()">ઓર્ડર ફોર્મમાં લો</button>
+                <button class="btn btn-accent btn-sm" onclick="sendCalcToWhatsApp()">WhatsApp મોકલો</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12: REVIEWS ==================== -->
+    <section class="page-view" id="page-reviews">
+      <div class="section">
+        <span class="eyebrow">Reviews</span>
+        <h2>ગ્રાહકોના અભિપ્રાય</h2>
+        <div class="grid-3" id="reviewsGrid" style="margin:20px 0 24px;"></div>
+        <div class="card">
+          <h3>તમારો રિવ્યુ લખો</h3>
+          <form onsubmit="submitReview(event)" style="margin-top:12px;">
+            <div class="form-grid">
+              <div class="field"><label>નામ *</label><input id="revName" required /></div>
+              <div class="field"><label>શહેર / બિઝનેસ</label><input id="revBiz" /></div>
+              <div class="field"><label>રેટિંગ</label><select id="revRating"><option value="5">⭐⭐⭐⭐⭐ (5/5)</option><option value="4">⭐⭐⭐⭐ (4/5)</option><option value="3">⭐⭐⭐ (3/5)</option></select></div>
+              <div class="field full"><label>અભિપ્રાય *</label><textarea id="revComment" required></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">રિવ્યુ મોકલો</button>
+            <div id="revMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 13: FAQ ==================== -->
+    <section class="page-view" id="page-faq">
+      <div class="section">
+        <span class="eyebrow">FAQ</span>
+        <h2>વારંવાર પૂછાતા પ્રશ્નો</h2>
+        <div id="faqList" style="margin-top:20px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 14: AI ASSISTANT ==================== -->
+    <section class="page-view" id="page-ai-assistant">
+      <div class="section">
+        <span class="eyebrow">AI Helper</span>
+        <h2>PocketWeb AI આસિસ્ટન્ટ</h2>
+        <div class="card" style="margin-top:18px;">
+          <div class="chat-box" id="aiChatBox">
+            <div class="msg bot">નમસ્તે! હું PocketWeb AI છું. પેકેજ, PWA એપ, ઓર્ડર કે સંપર્ક વિશે કંઈ પણ પૂછો.</div>
+          </div>
+          <form onsubmit="sendAIMessage(event)" style="display:flex;gap:8px;">
+            <input type="text" id="aiInput" placeholder="તમારો પ્રશ્ન લખો..." style="flex:1;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none;" />
+            <button type="submit" class="btn btn-primary">મોકલો</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 15: CONTACT & API ==================== -->
+    <section class="page-view" id="page-contact">
+      <div class="section">
+        <span class="eyebrow">Contact & API</span>
+        <h2>સંપર્ક વિગતો અને પબ્લિક API</h2>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>સીધો સંપર્ક</h3>
+            <div id="contactPhonesList" style="display:grid;gap:9px;margin:14px 0;"></div>
+            <a class="btn btn-primary btn-block" id="contactEmailBtn" href="mailto:daxchauhan200@gmail.com">✉️ daxchauhan200@gmail.com</a>
+            <a class="btn btn-accent btn-block" id="contactWaBtn" style="margin-top:9px;" href="https://wa.me/918980370599" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+          <div class="card">
+            <h3>Public Read-Only API</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;"><code>?api=info</code> અથવા <code>window.PocketWebAPI.getPublicData()</code></p>
+            <pre class="code-box" id="apiJsonPreview"></pre>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="copyPublicAPI()">📋 JSON કોપી</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 16: ACCOUNT, THEME & ADMIN ACCESS ==================== -->
+    <section class="page-view" id="page-account">
+      <div class="section">
+        <span class="eyebrow">Account & Settings</span>
+        <h2>લોગિન, થીમ અને એડમિન એક્સેસ</h2>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>Google / Email લોગિન</h3>
+            <div id="userLoggedOutView">
+              <button class="btn btn-accent btn-block" onclick="loginWithGoogle()" style="margin:12px 0;">🔐 Google થી લોગિન</button>
+              <div class="field"><label>ઈમેલ</label><input type="email" id="authEmail" placeholder="you@gmail.com" /></div>
+              <div class="field"><label>પાસવર્ડ</label><input type="password" id="authPass" placeholder="ઓછામાં ઓછા 6 અક્ષર" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn btn-primary btn-sm" onclick="loginWithEmail()">લોગિન</button>
+                <button class="btn btn-outline btn-sm" onclick="registerWithEmail()">નવું એકાઉન્ટ</button>
+                <button class="btn btn-outline btn-sm" onclick="resetPassword()">પાસવર્ડ રીસેટ</button>
+              </div>
+            </div>
+            <div id="userLoggedInView" style="display:none;margin-top:12px;">
+              <div class="notice ok">લોગિન સફળ: <strong id="loggedUserLabel"></strong></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <a class="btn btn-accent btn-sm" id="accountAdminLink" href="./admin-pw-control-7x9k.html" style="display:none;">⚙️ એડમિન પેનલ ખોલો</a>
+                <button class="btn btn-outline btn-sm" onclick="logoutUser()">લોગઆઉટ</button>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
+              <a class="btn btn-outline btn-sm btn-block" href="./admin-pw-control-7x9k.html">🔐 એડમિન પેનલ પર જાઓ →</a>
+            </div>
+            <div id="authErrorBox"></div>
+          </div>
+
+          <div class="card">
+            <h3>થીમ અને ડિસ્પ્લે સેટિંગ્સ</h3>
+            <div class="field" style="margin-top:12px;">
+              <label>થીમ પસંદ કરો</label>
+              <select id="setTheme" onchange="setTheme(this.value)">
+                <option value="emerald">🌿 Classical Pearl & Emerald-Teal (New)</option>
+                <option value="ivory">🏛️ Warm Ivory & Royal Navy</option>
+                <option value="dark">🌙 Soft Slate Dark</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>ભાષા</label>
+              <select id="setLang" onchange="saveAppPrefs()">
+                <option value="gu">ગુજરાતી</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+              </select>
+            </div>
+            <label class="calc-opt"><span><strong>મોટા અક્ષરો (Large Font)</strong></span><input type="checkbox" id="setFontLg" onchange="saveAppPrefs()" /></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="active" data-page="home" onclick="navigate('home')"><span class="ico">🏠</span><span>હોમ</span></button>
+    <button data-page="services" onclick="navigate('services')"><span class="ico">🧰</span><span>સેવાઓ</span></button>
+    <button data-page="order" onclick="navigate('order')"><span class="ico">🚀</span><span>ઓર્ડર</span></button>
+    <button data-page="ai-assistant" onclick="navigate('ai-assistant')"><span class="ico">🤖</span><span>AI</span></button>
+    <button data-page="account" onclick="navigate('account')"><span class="ico">👤</span><span>એકાઉન્ટ</span></button>
+  </nav>
+
+  <!-- Clean Footer with Direct Admin Access -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>PocketWeb — Custom Web Solutions</h4>
+          <p style="font-size:0.86rem;color:var(--muted);max-width:340px;">Dax Chauhan (Lead Web Developer) • ઝડપી, ક્લાસિકલ અને મોબાઈલ-ફ્રેન્ડલી વેબસાઈટ, PWA એપ અને બિલિંગ સોલ્યુશન.</p>
+        </div>
+        <div>
+          <h4>ઝડપી લિંક્સ</h4>
+          <button class="flink" onclick="navigate('services')">સેવાઓ</button>
+          <button class="flink" onclick="navigate('packages')">પેકેજ</button>
+          <button class="flink" onclick="navigate('pwa-app')">એપ ઇન્સ્ટોલ</button>
+          <button class="flink" onclick="navigate('faq')">FAQ</button>
+        </div>
+        <div>
+          <h4>સંપર્ક અને મેનેજમેન્ટ</h4>
+          <a href="tel:8980370599">📞 8980370599</a>
+          <a href="mailto:daxchauhan200@gmail.com">✉️ daxchauhan200@gmail.com</a>
+          <a href="./admin-pw-control-7x9k.html" style="color:var(--primary);font-weight:600;margin-top:6px;">🔐 Admin Panel</a>
+        </div>
+      </div>
+      <div class="copy-bar">
+        <span>© 2026 PocketWeb — Custom Web Solutions</span>
+        <span>Clean Classical UI • PWA Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+
+  <script>
+    const PAGES = [
+      { id: "home", label: "🏠 હોમ" },
+      { id: "services", label: "🧰 સેવાઓ" },
+      { id: "packages", label: "💎 પેકેજ" },
+      { id: "portfolio", label: "🗂 પોર્ટફોલિયો" },
+      { id: "about", label: "👤 અમારા વિશે" },
+      { id: "process", label: "🔄 પ્રક્રિયા" },
+      { id: "why-us", label: "⭐ કેમ PocketWeb" },
+      { id: "pwa-app", label: "📲 એપ ઇન્સ્ટોલ" },
+      { id: "order", label: "🚀 ઓર્ડર કરો" },
+      { id: "track-order", label: "🔍 ઓર્ડર ટ્રેક" },
+      { id: "calculator", label: "🧮 કિંમત અંદાજ" },
+      { id: "reviews", label: "💬 રિવ્યુઝ" },
+      { id: "faq", label: "❓ FAQ" },
+      { id: "ai-assistant", label: "🤖 AI આસિસ્ટન્ટ" },
+      { id: "contact", label: "📞 સંપર્ક & API" },
+      { id: "account", label: "⚙️ લોગિન & થીમ" }
+    ];
+
+    const I18N = {
+      gu: { navHome: "હોમ", navServices: "સેવાઓ", navPackages: "પેકેજ", navPortfolio: "પોર્ટફોલિયો", navOrder: "ઓર્ડર", navContact: "સંપર્ક" },
+      en: { navHome: "Home", navServices: "Services", navPackages: "Packages", navPortfolio: "Portfolio", navOrder: "Order", navContact: "Contact" },
+      hi: { navHome: "होम", navServices: "सेवाएं", navPackages: "पैकेज", navPortfolio: "पोर्टफोलियो", navOrder: "ऑर्डर", navContact: "संपर्क" }
+    };
+
+    let siteData = JSON.parse(JSON.stringify(window.POCKETWEB_DEFAULTS));
+    let auth = null, db = null, currentUser = null, deferredPrompt = null;
+
+    if (new URLSearchParams(window.location.search).get("api") === "info") {
+      document.body.innerHTML = "<pre style='padding:20px;font-family:monospace;background:#141E20;color:#EAEFEF;margin:0;min-height:100vh;'>" +
+        JSON.stringify(window.PocketWebAPI.getPublicData(), null, 2) + "</pre>";
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    // Theme Switcher
+    function setTheme(theme) {
+      const t = ["emerald", "ivory", "dark"].includes(theme) ? theme : "emerald";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("pw_theme", t);
+      const sel = document.getElementById("setTheme");
+      if (sel) sel.value = t;
+    }
+    function cycleTheme() {
+      const order = ["emerald", "ivory", "dark"];
+      const cur = document.documentElement.getAttribute("data-theme") || "emerald";
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      setTheme(next);
+      showToast("થીમ બદલાઈ: " + (next === "emerald" ? "Emerald Classical" : next === "ivory" ? "Warm Ivory" : "Soft Dark"));
+    }
+
+    // Navigation & Smart Search
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+    function openSearch() {
+      document.getElementById("searchModal").classList.add("open");
+      renderSearchResults("");
+      setTimeout(() => document.getElementById("modalSearchInput").focus(), 60);
+    }
+    function closeSearch() { document.getElementById("searchModal").classList.remove("open"); }
+    function renderSearchResults(q) {
+      const term = (q || "").toLowerCase();
+      const hits = PAGES.filter((p) => p.label.toLowerCase().includes(term) || p.id.includes(term));
+      document.getElementById("searchResults").innerHTML = hits.map((p) =>
+        `<button onclick="navigate('${p.id}');closeSearch()"><span>${p.label}</span><span style="color:var(--muted);">→</span></button>`
+      ).join("") || `<div style="padding:10px;color:var(--muted);">કંઈ મળ્યું નથી.</div>`;
+    }
+    function renderDrawerList(q) {
+      const term = (q || "").toLowerCase();
+      const activeId = (window.location.hash || "#home").replace("#", "");
+      document.getElementById("drawerList").innerHTML = PAGES
+        .filter((p) => p.label.toLowerCase().includes(term) || p.id.includes(term))
+        .map((p) => `<button class="${p.id === activeId ? "active" : ""}" data-page="${p.id}" onclick="navigate('${p.id}')">${p.label}</button>`)
+        .join("");
+    }
+    function navigate(pageId) {
+      const target = PAGES.some((p) => p.id === pageId) ? pageId : "home";
+      document.querySelectorAll(".page-view").forEach((s) => s.classList.remove("active"));
+      document.getElementById("page-" + target)?.classList.add("active");
+      document.querySelectorAll("[data-page]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-page") === target));
+      if (window.location.hash !== "#" + target) history.replaceState(null, "", "#" + target);
+      toggleDrawer(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+      if (e.key === "Escape") { closeSearch(); toggleDrawer(false); }
+    });
+
+    // Render Data
+    function renderAll() {
+      try { localStorage.setItem("pocketweb_site_cache", JSON.stringify(siteData)); } catch (e) {}
+      document.getElementById("hdrBrand").textContent = siteData.brandName || "PocketWeb";
+      document.getElementById("hdrTagline").textContent = siteData.tagline || "Custom Web Solutions";
+      document.getElementById("heroTitle").textContent = siteData.heroTitle || window.POCKETWEB_DEFAULTS.heroTitle;
+      document.getElementById("heroSubtitle").textContent = siteData.heroSubtitle || window.POCKETWEB_DEFAULTS.heroSubtitle;
+      document.getElementById("aboutFounder").textContent = siteData.founderName || "Dax Chauhan";
+      document.getElementById("aboutRole").textContent = siteData.founderRole || "Lead Web Developer";
+      document.getElementById("aboutLoc").textContent = siteData.locationText || "Surat, Gujarat, India";
+
+      const wa = siteData.whatsapp || "918980370599";
+      const phones = siteData.phones || ["8980370599", "9033002275", "8140585895"];
+      const email = siteData.email || "daxchauhan200@gmail.com";
+
+      document.getElementById("heroWaBtn").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Namaste PocketWeb!");
+      document.getElementById("contactWaBtn").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Namaste PocketWeb!");
+      document.getElementById("contactEmailBtn").href = "mailto:" + email;
+      document.getElementById("contactEmailBtn").textContent = "✉️ " + email;
+      document.getElementById("contactPhonesList").innerHTML = phones.map((p) => `<a class="btn btn-outline btn-block" href="tel:${esc(p)}">📞 ${esc(p)}</a>`).join("");
+
+      const srvs = siteData.services || window.POCKETWEB_DEFAULTS.services;
+      document.getElementById("homeServicesGrid").innerHTML = srvs.map((s) => `
+        <div class="card">
+          <div class="icon-badge">${esc(s.icon || "🌐")}</div>
+          <h3>${esc(s.titleGu || s.title)}</h3>
+          <p style="font-size:0.86rem;color:var(--muted);margin:6px 0 10px;">${esc(s.desc)}</p>
+          <strong style="color:var(--primary);font-size:0.86rem;">${esc(s.priceRange || "")}</strong>
+        </div>`).join("");
+
+      document.getElementById("servicesFullGrid").innerHTML = srvs.map((s) => `
+        <div class="card">
+          <div class="icon-badge">${esc(s.icon || "🌐")}</div>
+          <h3>${esc(s.title)}</h3>
+          <p style="color:var(--muted);margin:8px 0 14px;">${esc(s.desc)}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="chooseService('${esc(s.title)}')">ઓર્ડર કરો</button>
+            <a class="btn btn-outline btn-sm" target="_blank" href="https://wa.me/${wa}?text=${encodeURIComponent(s.title)}">WhatsApp</a>
+          </div>
+        </div>`).join("");
+
+      const pkgs = siteData.packages || window.POCKETWEB_DEFAULTS.packages;
+      document.getElementById("packagesGrid").innerHTML = pkgs.map((p) => `
+        <div class="card ${p.popular ? "featured" : ""}">
+          <span class="eyebrow">${esc(p.badge || "Plan")}</span>
+          <h3>${esc(p.name)}</h3>
+          <div class="price">${esc(p.price)}</div>
+          <ul class="check-list">${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+          <button class="btn ${p.popular ? "btn-primary" : "btn-outline"} btn-block" onclick="chooseService('${esc(p.name)}')">પસંદ કરો</button>
+        </div>`).join("");
+
+      const pfs = siteData.portfolio || window.POCKETWEB_DEFAULTS.portfolio;
+      document.getElementById("portfolioGrid").innerHTML = pfs.map((it) => `
+        <div class="card">
+          <span class="eyebrow">${esc(it.category || "Project")}</span>
+          <h3>${esc(it.title)}</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:8px 0 14px;">${esc(it.summary)}</p>
+          ${it.url && it.url.startsWith("http")
+            ? `<a class="btn btn-outline btn-sm" href="${esc(it.url)}" target="_blank">લાઈવ જુઓ ↗</a>`
+            : `<button class="btn btn-outline btn-sm" onclick="navigate('order')">ડેમો મંગાવો</button>`}
+        </div>`).join("");
+
+      const revs = (siteData.reviews || window.POCKETWEB_DEFAULTS.reviews).filter((r) => (r.status || "approved") === "approved");
+      document.getElementById("reviewsGrid").innerHTML = revs.map((r) => `
+        <div class="card">
+          <div style="margin-bottom:6px;">${"⭐".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}</div>
+          <p style="font-size:0.92rem;margin-bottom:10px;">"${esc(r.comment)}"</p>
+          <strong>${esc(r.name)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(r.business || "")}</div>
+        </div>`).join("");
+
+      const faqs = siteData.faqs || window.POCKETWEB_DEFAULTS.faqs;
+      document.getElementById("faqList").innerHTML = faqs.map((f, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${esc(f.q)}</span><span>+</span></button>
+          <div class="faq-a">${esc(f.a)}</div>
+        </div>`).join("");
+
+      document.getElementById("apiJsonPreview").textContent = JSON.stringify(window.PocketWebAPI.getPublicData(), null, 2);
+    }
+
+    function chooseService(name) {
+      const sel = document.getElementById("ordService");
+      let found = false;
+      for (const o of sel.options) if (o.value.toLowerCase().includes(name.toLowerCase())) { sel.value = o.value; found = true; break; }
+      if (!found) { const o = document.createElement("option"); o.value = name; o.textContent = name; sel.appendChild(o); sel.value = name; }
+      navigate("order");
+    }
+
+    // Firebase Init
+    function initFirebase() {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+        auth = firebase.auth(); db = firebase.firestore();
+        auth.getRedirectResult().catch((e) => {
+          if (e && e.code) document.getElementById("authErrorBox").innerHTML = `<div class="notice err">${esc(window.pocketWebAuthError(e))}</div>`;
+        });
+        auth.onAuthStateChanged((user) => {
+          currentUser = user;
+          document.getElementById("userLoggedOutView").style.display = user ? "none" : "block";
+          document.getElementById("userLoggedInView").style.display = user ? "block" : "none";
+          document.getElementById("hdrAccountBtn").textContent = user ? "👤 એકાઉન્ટ" : "લોગિન";
+          const isAdm = user && user.email && (window.POCKETWEB_ADMIN_EMAILS || []).map((x) => x.toLowerCase()).includes(user.email.toLowerCase());
+          document.getElementById("hdrAdminBtn").style.display = isAdm ? "inline-flex" : "none";
+          document.getElementById("accountAdminLink").style.display = isAdm ? "inline-flex" : "none";
+          if (user) document.getElementById("loggedUserLabel").textContent = user.displayName || user.email;
+        });
+        db.collection("site_config").doc("public").onSnapshot((s) => { if (s.exists) { siteData = Object.assign({}, window.POCKETWEB_DEFAULTS, s.data()); renderAll(); } }, () => {});
+        db.collection("portfolio").onSnapshot((s) => { if (!s.empty) { siteData.portfolio = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderAll(); } }, () => {});
+        db.collection("reviews").where("status", "==", "approved").onSnapshot((s) => { if (!s.empty) { siteData.reviews = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderAll(); } }, () => {});
+      } catch (e) {}
+    }
+
+    // Auth
+    async function loginWithGoogle() {
+      const box = document.getElementById("authErrorBox"); box.innerHTML = "";
+      const p = new firebase.auth.GoogleAuthProvider();
+      try { await auth.signInWithPopup(p); showToast("લોગિન સફળ!"); }
+      catch (err) {
+        if (err.code === "auth/popup-blocked") { try { await auth.signInWithRedirect(p); return; } catch (e2) { err = e2; } }
+        box.innerHTML = `<div class="notice err">${esc(window.pocketWebAuthError(err))}</div>`;
+      }
+    }
+    async function loginWithEmail() {
+      const box = document.getElementById("authErrorBox"); box.innerHTML = "";
+      try { await auth.signInWithEmailAndPassword(document.getElementById("authEmail").value.trim(), document.getElementById("authPass").value); showToast("લોગિન સફળ!"); }
+      catch (err) { box.innerHTML = `<div class="notice err">${esc(window.pocketWebAuthError(err))}</div>`; }
+    }
+    async function registerWithEmail() {
+      const box = document.getElementById("authErrorBox"); box.innerHTML = "";
+      try { await auth.createUserWithEmailAndPassword(document.getElementById("authEmail").value.trim(), document.getElementById("authPass").value); showToast("એકાઉન્ટ બની ગયું!"); }
+      catch (err) { box.innerHTML = `<div class="notice err">${esc(window.pocketWebAuthError(err))}</div>`; }
+    }
+    async function resetPassword() {
+      const box = document.getElementById("authErrorBox");
+      const em = document.getElementById("authEmail").value.trim();
+      if (!em) { box.innerHTML = `<div class="notice err">ઈમેલ લખો.</div>`; return; }
+      try { await auth.sendPasswordResetEmail(em); box.innerHTML = `<div class="notice ok">રીસેટ લિંક મોકલી દીધી છે.</div>`; }
+      catch (err) { box.innerHTML = `<div class="notice err">${esc(window.pocketWebAuthError(err))}</div>`; }
+    }
+    function logoutUser() { if (auth) auth.signOut(); }
+
+    // Orders
+    async function submitOrder(e) {
+      e.preventDefault();
+      const oid = "PW-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+      const data = {
+        orderId: oid,
+        clientName: document.getElementById("ordName").value.trim(),
+        phone: document.getElementById("ordPhone").value.trim(),
+        email: document.getElementById("ordEmail").value.trim(),
+        business: document.getElementById("ordBusiness").value.trim(),
+        service: document.getElementById("ordService").value,
+        budget: document.getElementById("ordBudget").value,
+        notes: document.getElementById("ordNotes").value.trim(),
+        status: "New",
+        userId: currentUser ? currentUser.uid : null,
+        createdAt: new Date().toISOString(),
+        source: window.matchMedia("(display-mode: standalone)").matches ? "PWA App" : "Website"
+      };
+      let ok = false;
+      try { if (db) { await db.collection("orders").doc(oid).set(data); ok = true; } } catch (err) {}
+      const list = JSON.parse(localStorage.getItem("pocketweb_my_orders") || "[]"); list.unshift(data);
+      localStorage.setItem("pocketweb_my_orders", JSON.stringify(list));
+      document.getElementById("orderMsg").innerHTML = `<div class="notice ok"><strong>Order ID: ${oid}</strong> (${ok ? "Firebase માં લાઈવ સેવ ✅" : "લોકલ સેવ થયો"})</div>`;
+      e.target.reset();
+    }
+    function sendOrderToWhatsAppDirect() {
+      const txt = `Namaste PocketWeb!\nName: ${document.getElementById("ordName").value}\nPhone: ${document.getElementById("ordPhone").value}\nService: ${document.getElementById("ordService").value}\nNotes: ${document.getElementById("ordNotes").value}`;
+      window.open(`https://wa.me/${siteData.whatsapp || "918980370599"}?text=${encodeURIComponent(txt)}`, "_blank");
+    }
+    async function trackOrder() {
+      const q = document.getElementById("trackInput").value.trim().toUpperCase();
+      const out = document.getElementById("trackResult");
+      const list = JSON.parse(localStorage.getItem("pocketweb_my_orders") || "[]");
+      let found = list.find((o) => (o.orderId || "").toUpperCase() === q);
+      if (!found && db && currentUser) { try { const s = await db.collection("orders").doc(q).get(); if (s.exists) found = s.data(); } catch (e) {} }
+      out.innerHTML = found
+        ? `<div class="notice ok"><strong>${esc(found.orderId)}</strong> — ${esc(found.service)} | સ્ટેટસ: <b>${esc(found.status)}</b></div>`
+        : `<div class="notice">Order ID મળ્યો નથી.</div>`;
+    }
+
+    // Reviews
+    async function submitReview(e) {
+      e.preventDefault();
+      try {
+        await db.collection("reviews").add({
+          name: document.getElementById("revName").value.trim(),
+          business: document.getElementById("revBiz").value.trim(),
+          rating: Number(document.getElementById("revRating").value) || 5,
+          comment: document.getElementById("revComment").value.trim(),
+          status: "pending", createdAt: new Date().toISOString()
+        });
+        document.getElementById("revMsg").innerHTML = `<div class="notice ok">આભાર! મંજૂરી પછી રિવ્યુ દેખાશે.</div>`;
+        e.target.reset();
+      } catch (err) { document.getElementById("revMsg").innerHTML = `<div class="notice err">સબમિટ થઈ શક્યું નથી.</div>`; }
+    }
+
+    // Calculator
+    function calcUpdate() {
+      const cs = Array.from(document.querySelectorAll("#calcOptions input:checked"));
+      const tot = cs.reduce((s, c) => s + Number(c.value || 0), 0);
+      document.getElementById("calcAmount").textContent = "₹" + tot.toLocaleString("en-IN");
+      document.getElementById("calcSummaryList").innerHTML = cs.map((c) => `<li>${esc(c.dataset.label)} — ₹${Number(c.value).toLocaleString("en-IN")}</li>`).join("") || `<li>કોઈ ઓપ્શન પસંદ કરો.</li>`;
+    }
+    function sendCalcToOrder() {
+      const cs = Array.from(document.querySelectorAll("#calcOptions input:checked"));
+      document.getElementById("ordNotes").value = "Estimate: " + document.getElementById("calcAmount").textContent + "\n" + cs.map((c) => c.dataset.label).join(", ");
+      navigate("order");
+    }
+    function sendCalcToWhatsApp() {
+      const cs = Array.from(document.querySelectorAll("#calcOptions input:checked"));
+      window.open(`https://wa.me/${siteData.whatsapp || "918980370599"}?text=${encodeURIComponent("Estimate: " + document.getElementById("calcAmount").textContent + " | " + cs.map((c) => c.dataset.label).join(", "))}`, "_blank");
+    }
+
+    // AI
+    function appendAI(txt, who) {
+      const b = document.getElementById("aiChatBox");
+      const d = document.createElement("div"); d.className = "msg " + who; d.textContent = txt;
+      b.appendChild(d); b.scrollTop = b.scrollHeight;
+    }
+    async function sendAIMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById("aiInput"); const q = inp.value.trim(); if (!q) return;
+      inp.value = ""; appendAI(q, "user");
+      const key = (localStorage.getItem("pocketweb_gemini_key") || window.POCKETWEB_GEMINI_API_KEY || "").trim();
+      if (!key) {
+        const s = q.toLowerCase();
+        const ans = s.includes("price") || s.includes("કિંમત") || s.includes("પેકેજ")
+          ? "Starter: ₹2,999 | Pro + PWA App: ₹5,999 | E-Commerce: ₹9,999."
+          : s.includes("app") || s.includes("install") || s.includes("એપ")
+          ? "ઉપરના મેનુ (☰) અથવા '📲 એપ ઇન્સ્ટોલ' પેજ પરથી સીધી PocketWeb એપ ઇન્સ્ટોલ કરો!"
+          : "PocketWeb સંપર્ક: 8980370599 / daxchauhan200@gmail.com. વધુ વિગત માટે 'ઓર્ડર' પેજ જુઓ!";
+        setTimeout(() => appendAI(ans, "bot"), 200); return;
+      }
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: "PocketWeb assistant (Dax Chauhan, 8980370599, no age/grade). Reply concisely: " + q }] }] })
+        });
+        const j = await r.json();
+        appendAI(j?.candidates?.[0]?.content?.parts?.[0]?.text || "માફ કરજો, જવાબ મળી શક્યો નથી.", "bot");
+      } catch (err) { appendAI("AI કનેક્શનમાં ભૂલ આવી. ફરી પ્રયત્ન કરો.", "bot"); }
+    }
+
+    function copyPublicAPI() {
+      navigator.clipboard?.writeText(JSON.stringify(window.PocketWebAPI.getPublicData(), null, 2)).then(() => showToast("JSON કોપી થયો!"));
+    }
+
+    // Prefs
+    function saveAppPrefs() {
+      localStorage.setItem("pw_lang", document.getElementById("setLang").value);
+      localStorage.setItem("pw_font_lg", document.getElementById("setFontLg").checked ? "1" : "0");
+      applyPrefs(); showToast("સેટિંગ્સ સેવ!");
+    }
+    function applyPrefs() {
+      setTheme(localStorage.getItem("pw_theme") || "emerald");
+      const lang = localStorage.getItem("pw_lang") || "gu";
+      const lg = localStorage.getItem("pw_font_lg") === "1";
+      document.getElementById("setLang").value = lang;
+      document.getElementById("setFontLg").checked = lg;
+      document.body.classList.toggle("font-large", lg);
+      const d = I18N[lang] || I18N.gu;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+    }
+
+    // PWA
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById("pwaBanner").classList.add("show");
+      document.getElementById("pwaStatusText").textContent = "🟢 એપ ઇન્સ્ટોલ કરવા માટે તૈયાર છે!";
+    });
+    async function triggerInstall() {
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById("pwaBanner").classList.remove("show"); }
+      else { navigate("pwa-app"); }
+    }
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+
+    // Boot
+    renderDrawerList("");
+    renderAll();
+    calcUpdate();
+    applyPrefs();
+    initFirebase();
+    const h = (window.location.hash || "").replace("#", "");
+    if (h && PAGES.some((p) => p.id === h)) navigate(h);
+  </script>
+</body>
+</html>
