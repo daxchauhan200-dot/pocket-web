@@ -1,0 +1,25 @@
+{
+  "name": "PocketWeb \u2014 Custom Web Solutions",
+  "short_name": "PocketWeb",
+  "description": "Modern 2027 Glass & 3D Motion business websites, e-commerce catalogs, billing software & instant order notifications.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050a18",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
